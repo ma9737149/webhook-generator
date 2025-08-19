@@ -96,5 +96,4 @@ async def _generate_webhook(interaction: discord.Interaction, name: str):
         webhook = await interaction.channel.create_webhook(name=name)
         await interaction.response.send_message(f"Webhook created:\n{webhook.url}", ephemeral=True)         
 
-
 client.run("TOKEN")
