@@ -87,7 +87,9 @@ async def _generate_webhook(interaction: discord.Interaction, name: str):
     if not interaction.guild:
         return await interaction.response.send_message('Webhook bot can only be used in a server', ephemeral=True)
     data = await get_data_and_init(interaction.guild)
-    if not interaction.user.guild_permissions.administrator or not any(role.id in data for role in interaction.user.roles) and len(data) != 0:
+    is_admin = interaction.user.guild_permissions.administrator
+    has_allowed_role = any(role.id in data for role in interaction.user.roles)
+    if (not is_admin and not has_allowed_role) :
         await interaction.response.send_message("You don't have permission to use this command", ephemeral=True)
     else:
         for webhook in await interaction.guild.webhooks():
